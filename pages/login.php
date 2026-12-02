@@ -1,14 +1,24 @@
-<%- include('partials/head') %>
+<?php
+$title       = 'ورود';
+$description = 'ورود به حساب کاربری پزشکت. با شماره موبایل وارد شوید و از خدمات پزشکی آنلاین استفاده کنید.';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // In production: validate credentials, start session
+    header('Location: ' . BASE . '/');
+    exit;
+}
+
+require __DIR__ . '/../includes/head.php';
+?>
 
 <div class="auth-page">
   <div class="auth-card">
     <div class="auth-logo">
-      <a class="logo" href="/">پزشکت<span>+</span></a>
+      <a class="logo" href="<?= BASE ?>/">پزشکت<span>+</span></a>
     </div>
     <h2>خوش اومدی!</h2>
     <p class="subtitle">با شماره موبایل یا ایمیل وارد شو</p>
 
-    <!-- Tab toggle -->
     <div style="display:flex;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:24px;" id="loginTabs">
       <button class="btn" id="tabPhone" onclick="switchTab('phone')"
               style="flex:1;background:var(--blue);color:#fff;border-radius:9px;">موبایل</button>
@@ -16,7 +26,6 @@
               style="flex:1;background:transparent;color:var(--text-muted);">ایمیل</button>
     </div>
 
-    <!-- Phone / OTP -->
     <div id="loginPhone">
       <div id="stepPhone">
         <div class="form-group">
@@ -46,15 +55,13 @@
           <a href="#" style="color:var(--blue);" onclick="showToast('کد مجدداً ارسال شد','success');return false;">ارسال مجدد</a>
         </p>
         <p style="text-align:center;font-size:13px;">
-          <a href="#" onclick="document.getElementById('stepOtp').style.display='none';document.getElementById('stepPhone').style.display='block';return false;"
-             style="color:var(--text-muted);">← تغییر شماره</a>
+          <a href="#" onclick="document.getElementById('stepOtp').style.display='none';document.getElementById('stepPhone').style.display='block';return false;" style="color:var(--text-muted);">← تغییر شماره</a>
         </p>
       </div>
     </div>
 
-    <!-- Email / Password -->
     <div id="loginEmail" style="display:none;">
-      <form method="POST" action="/login">
+      <form method="POST" action="<?= BASE ?>/login">
         <div class="form-group">
           <label>ایمیل</label>
           <div class="input-icon-wrap">
@@ -87,38 +94,38 @@
       <button title="اپل">🍎</button>
       <button title="تلگرام">✈️</button>
     </div>
-    <div class="auth-footer">حساب نداری؟ <a href="/register">ثبت‌نام کن</a></div>
+    <div class="auth-footer">حساب نداری؟ <a href="<?= BASE ?>/register">ثبت‌نام کن</a></div>
   </div>
 </div>
 
-<script src="/app.js"></script>
+<script src="<?= BASE ?>/public/js/app.js"></script>
 <script>
 function switchTab(tab) {
-  document.getElementById('loginPhone').style.display = tab === 'phone' ? 'block' : 'none';
-  document.getElementById('loginEmail').style.display = tab === 'email' ? 'block' : 'none';
-  document.getElementById('tabPhone').style.cssText = tab === 'phone'
-    ? 'flex:1;background:var(--blue);color:#fff;border-radius:9px;'
-    : 'flex:1;background:transparent;color:var(--text-muted);';
-  document.getElementById('tabEmail').style.cssText = tab === 'email'
-    ? 'flex:1;background:var(--blue);color:#fff;border-radius:9px;'
-    : 'flex:1;background:transparent;color:var(--text-muted);';
+    document.getElementById('loginPhone').style.display = tab === 'phone' ? 'block' : 'none';
+    document.getElementById('loginEmail').style.display = tab === 'email' ? 'block' : 'none';
+    document.getElementById('tabPhone').style.cssText = tab === 'phone'
+        ? 'flex:1;background:var(--blue);color:#fff;border-radius:9px;'
+        : 'flex:1;background:transparent;color:var(--text-muted);';
+    document.getElementById('tabEmail').style.cssText = tab === 'email'
+        ? 'flex:1;background:var(--blue);color:#fff;border-radius:9px;'
+        : 'flex:1;background:transparent;color:var(--text-muted);';
 }
 function sendOtp() {
-  const phone = document.getElementById('phoneNum').value.trim();
-  if (!phone) { showToast('شماره موبایل را وارد کن', 'error'); return; }
-  document.getElementById('otpPhone').textContent = phone;
-  document.getElementById('stepPhone').style.display = 'none';
-  document.getElementById('stepOtp').style.display   = 'block';
-  document.querySelector('.otp-inputs input').focus();
-  showToast('کد تأیید ارسال شد', 'success');
+    const phone = document.getElementById('phoneNum').value.trim();
+    if (!phone) { showToast('شماره موبایل را وارد کن', 'error'); return; }
+    document.getElementById('otpPhone').textContent = phone;
+    document.getElementById('stepPhone').style.display = 'none';
+    document.getElementById('stepOtp').style.display   = 'block';
+    document.querySelector('.otp-inputs input').focus();
+    showToast('کد تأیید ارسال شد', 'success');
 }
 function otpNext(el) { if (el.value && el.nextElementSibling) el.nextElementSibling.focus(); }
 function otpBack(e, el) { if (e.key === 'Backspace' && !el.value && el.previousElementSibling) el.previousElementSibling.focus(); }
 function verifyOtp() {
-  const code = [...document.querySelectorAll('.otp-inputs input')].map(i => i.value).join('');
-  if (code.length < 5) { showToast('کد کامل را وارد کن', 'error'); return; }
-  showToast('ورود موفق!', 'success');
-  setTimeout(() => location.href = '/', 1200);
+    const code = [...document.querySelectorAll('.otp-inputs input')].map(i => i.value).join('');
+    if (code.length < 5) { showToast('کد کامل را وارد کن', 'error'); return; }
+    showToast('ورود موفق!', 'success');
+    setTimeout(() => location.href = '<?= BASE ?>/', 1200);
 }
 </script>
 </body></html>

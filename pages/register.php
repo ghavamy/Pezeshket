@@ -1,14 +1,26 @@
-<%- include('partials/head') %>
+<?php
+$title       = 'ثبت‌نام';
+$description = 'ثبت‌نام در پزشکت برای بیماران و پزشکان. دسترسی به خدمات نوبت‌گیری و مشاوره آنلاین.';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // In production: hash password, save user, start session
+    header('Location: ' . BASE . '/');
+    exit;
+}
+
+$specialtyList = getSpecialtyList();
+
+require __DIR__ . '/../includes/head.php';
+?>
 
 <div class="auth-page">
   <div class="auth-card" style="max-width:520px;">
     <div class="auth-logo">
-      <a class="logo" href="/">پزشکت<span>+</span></a>
+      <a class="logo" href="<?= BASE ?>/">پزشکت<span>+</span></a>
     </div>
     <h2>حساب بساز</h2>
     <p class="subtitle">رایگان است و کمتر از یک دقیقه طول می‌کشه</p>
 
-    <!-- User type selector -->
     <div style="margin-bottom:24px;">
       <p style="font-size:13px;font-weight:600;margin-bottom:10px;">ثبت‌نام به عنوان:</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -25,7 +37,7 @@
       </div>
     </div>
 
-    <form method="POST" action="/register">
+    <form method="POST" action="<?= BASE ?>/register">
       <input type="hidden" name="userType" id="userTypeInput" value="patient">
       <div class="form-row">
         <div class="form-group">
@@ -72,7 +84,6 @@
         <small id="passHint" style="color:var(--text-muted);font-size:11px;"></small>
       </div>
 
-      <!-- Doctor-only fields -->
       <div id="doctorFields" style="display:none;">
         <div class="form-group">
           <label>کد نظام پزشکی</label>
@@ -84,7 +95,9 @@
           <select name="specialty"
                   style="width:100%;font-family:inherit;font-size:14px;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;outline:none;">
             <option value="">انتخاب تخصص…</option>
-            <% specialties.forEach(s => { %><option><%= s %></option><% }) %>
+            <?php foreach ($specialtyList as $s): ?>
+            <option><?= h($s) ?></option>
+            <?php endforeach; ?>
           </select>
         </div>
       </div>
@@ -93,7 +106,6 @@
         <input type="checkbox" name="agree" id="agree" required>
         <label for="agree">با <a href="#" style="color:var(--blue);">قوانین</a> و <a href="#" style="color:var(--blue);">حریم خصوصی</a> موافقم</label>
       </div>
-
       <button type="submit" class="btn btn-primary btn-block btn-lg">ثبت‌نام</button>
     </form>
 
@@ -101,31 +113,30 @@
     <div class="auth-social">
       <button>🌐</button><button>🍎</button><button>✈️</button>
     </div>
-    <div class="auth-footer">قبلاً ثبت‌نام کردی؟ <a href="/login">وارد شو</a></div>
+    <div class="auth-footer">قبلاً ثبت‌نام کردی؟ <a href="<?= BASE ?>/login">وارد شو</a></div>
   </div>
 </div>
 
-<script src="/app.js"></script>
+<script src="<?= BASE ?>/public/js/app.js"></script>
 <script>
 function selectType(type) {
-  document.querySelectorAll('.consult-type').forEach(t => t.classList.remove('active'));
-  document.getElementById('type' + (type === 'patient' ? 'Patient' : 'Doctor')).classList.add('active');
-  document.getElementById('userTypeInput').value = type;
-  document.getElementById('doctorFields').style.display = type === 'doctor' ? 'block' : 'none';
+    document.querySelectorAll('.consult-type').forEach(t => t.classList.remove('active'));
+    document.getElementById('type' + (type === 'patient' ? 'Patient' : 'Doctor')).classList.add('active');
+    document.getElementById('userTypeInput').value = type;
+    document.getElementById('doctorFields').style.display = type === 'doctor' ? 'block' : 'none';
 }
 function checkPass(v) {
-  const colors = ['#ef4444','#f97316','#eab308','#22c55e'];
-  const hints  = ['خیلی ضعیف','ضعیف','متوسط','قوی'];
-  let score = 0;
-  if (v.length >= 8)       score++;
-  if (/[A-Z]/.test(v))     score++;
-  if (/[0-9]/.test(v))     score++;
-  if (/[^A-Za-z0-9]/.test(v)) score++;
-  ['ps1','ps2','ps3','ps4'].forEach((id, i) => {
-    document.getElementById(id).style.background = i < score ? colors[score-1] : 'var(--border)';
-  });
-  document.getElementById('passHint').textContent = score > 0 ? 'قدرت رمز: ' + hints[score-1] : '';
+    const colors = ['#ef4444','#f97316','#eab308','#22c55e'];
+    const hints  = ['خیلی ضعیف','ضعیف','متوسط','قوی'];
+    let score = 0;
+    if (v.length >= 8)           score++;
+    if (/[A-Z]/.test(v))         score++;
+    if (/[0-9]/.test(v))         score++;
+    if (/[^A-Za-z0-9]/.test(v))  score++;
+    ['ps1','ps2','ps3','ps4'].forEach((id, i) => {
+        document.getElementById(id).style.background = i < score ? colors[score-1] : 'var(--border)';
+    });
+    document.getElementById('passHint').textContent = score > 0 ? 'قدرت رمز: ' + hints[score-1] : '';
 }
 </script>
-</body>
-</html>
+</body></html>

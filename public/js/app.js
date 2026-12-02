@@ -20,13 +20,11 @@ function toggleMobileNav() {
 }
 
 function closeMobileNavOutside(e) {
-  // close only when clicking the dark backdrop (not the panel itself)
   if (e.target === document.getElementById('mobileNav')) {
     toggleMobileNav();
   }
 }
 
-// Close on Escape
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     const overlay = document.getElementById('mobileNav');
@@ -36,7 +34,6 @@ document.addEventListener('keydown', e => {
 
 // ─── Footer collapsible columns (mobile) ─────────────────────────────────────
 function toggleFooterCol(id) {
-  // only act on mobile
   if (window.innerWidth > 768) return;
   const col = document.getElementById(id);
   if (!col) return;
@@ -81,7 +78,7 @@ function bookAppointment(doctorId) {
     return;
   }
 
-  fetch('/api/appointment', {
+  fetch(BASE + '/api/appointment', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -149,7 +146,7 @@ document.addEventListener('click', e => {
   btn.setAttribute('aria-label', 'بازگشت به بالا');
   btn.style.cssText = [
     'position:fixed',
-    'bottom:80px',   /* above bottom nav on mobile */
+    'bottom:80px',
     'left:16px',
     'width:42px',
     'height:42px',
@@ -170,7 +167,6 @@ document.addEventListener('click', e => {
     const show = window.scrollY > 400;
     btn.style.opacity = show ? '1' : '0';
     btn.style.pointerEvents = show ? 'all' : 'none';
-    // On desktop move closer to bottom corner
     btn.style.bottom = isMobile() ? '80px' : '24px';
   });
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -178,8 +174,6 @@ document.addEventListener('click', e => {
 
 // ─── Init on DOM ready ────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-
-  // Fade-in sections on scroll
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
