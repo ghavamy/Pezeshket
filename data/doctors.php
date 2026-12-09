@@ -1,142 +1,48 @@
 <?php
+// Include the database connection
+require_once __DIR__ . '/../db.php';
+
 function getDoctors(): array {
-    return [
-        [
-            'id' => 1, 'name' => 'دکتر نازنین احمدی', 'specialty' => 'پوست و مو',
-            'rating' => 4.9, 'exp' => 12, 'avatar' => '👩🏻‍⚕️', 'color' => 'green',
-            'city' => 'تهران', 'fee' => 250000, 'available' => true,
-            'about' => 'متخصص پوست، مو و زیبایی با بیش از ۱۲ سال تجربه در درمان انواع بیماری‌های پوستی.',
-            'education' => [
-                'دکترای پزشکی عمومی — دانشگاه علوم پزشکی تهران ۱۳۸۵',
-                'تخصص پوست، مو و زیبایی — شهید بهشتی ۱۳۹۱',
-            ],
-            'skills' => ['درماتولوژی', 'موی درمانی', 'زیبایی پوست', 'آکنه', 'اگزما'],
-            'address' => 'تهران، خیابان ولیعصر، ساختمان پزشکان، طبقه ۳',
-            'phone' => '۰۲۱-۸۸۰۰۰۰۰۰',
-            'reviews' => [
-                ['name' => 'فاطمه م.', 'stars' => 5, 'text' => 'پزشک بسیار خوب و صبور. معاینه دقیق و توضیحات کامل.', 'date' => '۱۲ آبان ۱۴۰۵'],
-                ['name' => 'محمد ر.', 'stars' => 5, 'text' => 'رزرو نوبت آسان بود و دکتر احمدی واقعاً متخصص است.', 'date' => '۸ آبان ۱۴۰۵'],
-                ['name' => 'زهرا ک.', 'stars' => 4, 'text' => 'معاینه کامل بود، اما کمی صبر کردم.', 'date' => '۵ آبان ۱۴۰۵'],
-            ],
-        ],
-        [
-            'id' => 2, 'name' => 'دکتر آرمان رضایی', 'specialty' => 'قلب و عروق',
-            'rating' => 4.8, 'exp' => 9, 'avatar' => '👨🏻‍⚕️', 'color' => 'blue',
-            'city' => 'مشهد', 'fee' => 300000, 'available' => true,
-            'about' => 'متخصص قلب و عروق، فلوشیپ اینترونشن از دانشگاه تهران با تجربه در درمان بیماری‌های قلبی.',
-            'education' => [
-                'دکترای پزشکی عمومی — دانشگاه فردوسی مشهد ۱۳۸۶',
-                'تخصص قلب و عروق — تهران ۱۳۹۲',
-                'فلوشیپ اینترونشن — ۱۳۹۴',
-            ],
-            'skills' => ['آنژیوگرافی', 'اکوکاردیوگرافی', 'فشار خون', 'آریتمی'],
-            'address' => 'مشهد، خیابان احمدآباد، کلینیک تخصصی قلب',
-            'phone' => '۰۵۱-۳۸۰۰۰۰۰۰',
-            'reviews' => [
-                ['name' => 'حسین ع.', 'stars' => 5, 'text' => 'بهترین قلب‌پزشک مشهد. توضیحات کامل داد.', 'date' => '۱۰ آبان ۱۴۰۵'],
-                ['name' => 'مینا ص.', 'stars' => 4, 'text' => 'متخصص ماهر، فقط نوبت گرفتن کمی طول کشید.', 'date' => '۳ آبان ۱۴۰۵'],
-            ],
-        ],
-        [
-            'id' => 3, 'name' => 'دکتر سارا محمدی', 'specialty' => 'روان‌شناسی',
-            'rating' => 5.0, 'exp' => 8, 'avatar' => '👩🏻‍⚕️', 'color' => 'pink',
-            'city' => 'تهران', 'fee' => 200000, 'available' => true,
-            'about' => 'روان‌شناس بالینی با تخصص در اضطراب، افسردگی و روابط زوجین.',
-            'education' => [
-                'کارشناسی ارشد روان‌شناسی بالینی — دانشگاه تهران ۱۳۸۸',
-                'دکترای روان‌شناسی — علامه طباطبایی ۱۳۹۲',
-            ],
-            'skills' => ['اضطراب', 'افسردگی', 'مشاوره زوجین', 'CBT', 'مایندفولنس'],
-            'address' => 'تهران، میدان ونک، خیابان برزیل',
-            'phone' => '۰۲۱-۸۸۰۰۰۰۰۱',
-            'reviews' => [
-                ['name' => 'نگار ف.', 'stars' => 5, 'text' => 'کمک زیادی به من کرد. روش‌های عملی و کارآمد دارد.', 'date' => '۱۴ آبان ۱۴۰۵'],
-            ],
-        ],
-        [
-            'id' => 4, 'name' => 'دکتر امیر کریمی', 'specialty' => 'پزشک عمومی',
-            'rating' => 4.7, 'exp' => 7, 'avatar' => '👨🏻‍⚕️', 'color' => 'yellow',
-            'city' => 'اصفهان', 'fee' => 150000, 'available' => false,
-            'about' => 'پزشک عمومی با تجربه در پزشکی خانواده و ارائه مشاوره‌های اولیه سلامت.',
-            'education' => ['دکترای پزشکی عمومی — دانشگاه اصفهان ۱۳۸۹'],
-            'skills' => ['پزشکی خانواده', 'معاینه عمومی', 'واکسیناسیون', 'تجویز دارو'],
-            'address' => 'اصفهان، خیابان چهارباغ',
-            'phone' => '۰۳۱-۳۲۰۰۰۰۰۰',
-            'reviews' => [],
-        ],
-        [
-            'id' => 5, 'name' => 'دکتر مریم حسینی', 'specialty' => 'کودکان',
-            'rating' => 4.9, 'exp' => 14, 'avatar' => '👩🏻‍⚕️', 'color' => 'green',
-            'city' => 'تهران', 'fee' => 280000, 'available' => true,
-            'about' => 'متخصص کودکان با تجربه در رشد و تکامل، تغذیه و بیماری‌های شایع کودکی.',
-            'education' => [
-                'دکترای پزشکی عمومی — تهران ۱۳۸۲',
-                'تخصص کودکان — شهید بهشتی ۱۳۸۷',
-            ],
-            'skills' => ['رشد و تکامل', 'واکسیناسیون', 'تغذیه نوزاد', 'بیماری‌های کودکان'],
-            'address' => 'تهران، خیابان شریعتی، کلینیک کودکان',
-            'phone' => '۰۲۱-۷۷۰۰۰۰۰۰',
-            'reviews' => [
-                ['name' => 'مادر لیلا', 'stars' => 5, 'text' => 'با بچه‌ها بسیار صبور و مهربان است.', 'date' => '۱۱ آبان ۱۴۰۵'],
-            ],
-        ],
-        [
-            'id' => 6, 'name' => 'دکتر علی صادقی', 'specialty' => 'دندان‌پزشکی',
-            'rating' => 4.6, 'exp' => 11, 'avatar' => '👨🏻‍⚕️', 'color' => 'blue',
-            'city' => 'شیراز', 'fee' => 200000, 'available' => true,
-            'about' => 'دندان‌پزشک با تخصص در ایمپلنت، ارتودنسی و زیبایی دندان.',
-            'education' => ['دکترای دندان‌پزشکی — دانشگاه شیراز ۱۳۸۴'],
-            'skills' => ['ایمپلنت', 'ارتودنسی', 'لمینت', 'بلیچینگ'],
-            'address' => 'شیراز، خیابان زند',
-            'phone' => '۰۷۱-۳۲۰۰۰۰۰۰',
-            'reviews' => [],
-        ],
-        [
-            'id' => 7, 'name' => 'دکتر فاطمه نوروزی', 'specialty' => 'چشم‌پزشکی',
-            'rating' => 4.8, 'exp' => 10, 'avatar' => '👩🏻‍⚕️', 'color' => 'pink',
-            'city' => 'تهران', 'fee' => 260000, 'available' => true,
-            'about' => 'متخصص چشم با تجربه در جراحی لازیک، کاتاراکت و بیماری‌های شبکیه.',
-            'education' => [
-                'دکترای پزشکی — تهران ۱۳۸۵',
-                'تخصص چشم‌پزشکی — ۱۳۹۱',
-            ],
-            'skills' => ['لازیک', 'کاتاراکت', 'شبکیه', 'گلوکوم'],
-            'address' => 'تهران، میدان تجریش',
-            'phone' => '۰۲۱-۲۲۰۰۰۰۰۰',
-            'reviews' => [],
-        ],
-        [
-            'id' => 8, 'name' => 'دکتر رضا منصوری', 'specialty' => 'ارتوپدی',
-            'rating' => 4.7, 'exp' => 15, 'avatar' => '👨🏻‍⚕️', 'color' => 'yellow',
-            'city' => 'تبریز', 'fee' => 320000, 'available' => false,
-            'about' => 'متخصص ارتوپدی و جراح مفاصل با تخصص در جراحی زانو و کمر.',
-            'education' => [
-                'دکترای پزشکی — تبریز ۱۳۸۰',
-                'تخصص ارتوپدی — تهران ۱۳۸۶',
-            ],
-            'skills' => ['جراحی زانو', 'ستون فقرات', 'شکستگی', 'آرتروسکوپی'],
-            'address' => 'تبریز، خیابان آزادی',
-            'phone' => '۰۴۱-۳۳۰۰۰۰۰۰',
-            'reviews' => [],
-        ],
-    ];
+    global $pdo;
+    $stmt = $pdo->query("SELECT * FROM doctors");
+    $doctors = $stmt->fetchAll();
+
+    // Decode JSON columns so they act like your old PHP arrays
+    foreach ($doctors as &$d) {
+        $d['education'] = json_decode($d['education'], true) ?? [];
+        $d['skills']    = json_decode($d['skills'], true) ?? [];
+        $d['reviews']   = json_decode($d['reviews'], true) ?? [];
+        // Convert 1/0 back to true/false for your HTML checks
+        $d['available'] = (bool)$d['available']; 
+    }
+    return $doctors;
 }
 
 function getDoctorById(int $id): ?array {
-    foreach (getDoctors() as $d) {
-        if ($d['id'] === $id) return $d;
+    global $pdo;
+    $stmt = $pdo->prepare("SELECT * FROM doctors WHERE id = ?");
+    $stmt->execute([$id]);
+    $d = $stmt->fetch();
+    
+    if ($d) {
+        $d['education'] = json_decode($d['education'], true) ?? [];
+        $d['skills']    = json_decode($d['skills'], true) ?? [];
+        $d['reviews']   = json_decode($d['reviews'], true) ?? [];
+        $d['available'] = (bool)$d['available'];
+        return $d;
     }
     return null;
 }
 
 function getSpecialtyList(): array {
-    $list = array_unique(array_column(getDoctors(), 'specialty'));
-    sort($list);
-    return $list;
+    global $pdo;
+    $stmt = $pdo->query("SELECT DISTINCT specialty FROM doctors ORDER BY specialty ASC");
+    return $stmt->fetchAll(PDO::FETCH_COLUMN);
 }
 
 function getCityList(): array {
-    $list = array_unique(array_column(getDoctors(), 'city'));
-    sort($list);
-    return $list;
+    global $pdo;
+    $stmt = $pdo->query("SELECT DISTINCT city FROM doctors ORDER BY city ASC");
+    return $stmt->fetchAll(PDO::FETCH_COLUMN);
 }
+?>

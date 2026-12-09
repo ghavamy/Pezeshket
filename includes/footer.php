@@ -1,7 +1,7 @@
 <footer class="footer">
   <div class="footer-top">
     <div class="footer-brand">
-      <a class="logo" href="<?= BASE ?>/">پزشکت<span>+</span></a>
+      <a class="logo" href="<?= BASE ?>/" aria-label="پزشکت، صفحه اصلی"><img src="<?= BASE ?>/images/لوگوی شرکت.png" alt="لوگوی پزشکت"></a>
       <p>پلتفرم جامع سلامت آنلاین. پزشک مورد نظرتان را پیدا کنید، نوبت بگیرید و مشاوره آنلاین داشته باشید.</p>
       <div class="footer-social">
         <a href="#" title="اینستاگرام">📷</a>

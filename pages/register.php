@@ -16,7 +16,7 @@ require __DIR__ . '/../includes/head.php';
 <div class="auth-page">
   <div class="auth-card" style="max-width:520px;">
     <div class="auth-logo">
-      <a class="logo" href="<?= BASE ?>/">پزشکت<span>+</span></a>
+      <a class="logo" href="<?= BASE ?>/" aria-label="پزشکت، صفحه اصلی"><img src="<?= BASE ?>/images/لوگوی شرکت.png" alt="لوگوی پزشکت"></a>
     </div>
     <h2>حساب بساز</h2>
     <p class="subtitle">رایگان است و کمتر از یک دقیقه طول می‌کشه</p>

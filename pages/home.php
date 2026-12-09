@@ -69,11 +69,7 @@ require __DIR__ . '/../includes/header.php';
     </div>
 
     <div class="hero-visual">
-      <div class="hero-orb"></div>
-      <div class="hero-emoji">🩺</div>
-      <div class="float-card one"><div class="dot"></div> نوبت آنلاین</div>
-      <div class="float-card two"><div class="dot yellow"></div> مشاوره فوری ۲۴/۷</div>
-      <div class="float-card three">✓ تأییدشده</div>
+      <img class="hero-brand-art" src="<?= BASE ?>/images/سربرگ شرکت.png" alt="به وب‌سایت پزشکت خوش آمدید">
     </div>
   </div>
 </section>

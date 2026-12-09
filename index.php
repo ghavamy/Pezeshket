@@ -83,6 +83,27 @@ if ($path === '/') {
     header('Location: ' . BASE . '/articles');
     exit;
 
+// ── Admin routes ──────────────────────────────────────────────
+} elseif ($path === '/admin/login') {
+    // Login handles its own session — no auth guard here
+    require __DIR__ . '/admin/login.php';
+
+} elseif ($path === '/admin/logout') {
+    require __DIR__ . '/admin/logout.php';
+
+} elseif (preg_match('#^/admin(/.*)?$#', $path)) {
+    // All other /admin/* routes require auth (guard is inside each file)
+    $adminSub = preg_replace('#^/admin/?#', '', $path) ?: 'dashboard';
+    $allowed  = ['dashboard', 'doctors', 'articles', 'specialties', 'settings'];
+    // map bare /admin → dashboard
+    if ($adminSub === '' || $adminSub === 'index') $adminSub = 'dashboard';
+    if (in_array($adminSub, $allowed, true)) {
+        require __DIR__ . '/admin/' . $adminSub . '.php';
+    } else {
+        http_response_code(404);
+        require __DIR__ . '/pages/404.php';
+    }
+
 } else {
     http_response_code(404);
     require __DIR__ . '/pages/404.php';

@@ -1,0 +1,8 @@
+Options -Indexes
+RewriteEngine On
+
+# Serve real files directly (css, js, actual .php files accessed directly)
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Route everything else through index.php
+RewriteRule ^ index.php [L,QSA]

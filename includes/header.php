@@ -12,7 +12,7 @@ function navActive(string $path, string $cp): string {
 ?>
 <header class="header">
   <div class="header-inner">
-    <a class="logo" href="<?= BASE ?>/">پزشکت<span>+</span></a>
+    <a class="logo" href="<?= BASE ?>/" aria-label="پزشکت، صفحه اصلی"><img src="<?= BASE ?>/images/لوگوی شرکت.png" alt="لوگوی پزشکت"></a>
 
     <nav class="nav">
       <a href="<?= BASE ?>/"               class="<?= navActive('/', $cp) ?>">خانه</a>
@@ -37,7 +37,7 @@ function navActive(string $path, string $cp): string {
 <div class="mobile-nav" id="mobileNav" onclick="closeMobileNavOutside(event)">
   <div class="mobile-nav-panel">
     <div class="mobile-nav-header">
-      <a class="logo" href="<?= BASE ?>/">پزشکت<span>+</span></a>
+      <a class="logo" href="<?= BASE ?>/" aria-label="پزشکت، صفحه اصلی"><img src="<?= BASE ?>/images/لوگوی شرکت.png" alt="لوگوی پزشکت"></a>
       <button class="mobile-nav-close" onclick="toggleMobileNav()" aria-label="بستن منو">✕</button>
     </div>
     <div class="mobile-nav-links">

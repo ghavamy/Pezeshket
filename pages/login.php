@@ -14,7 +14,7 @@ require __DIR__ . '/../includes/head.php';
 <div class="auth-page">
   <div class="auth-card">
     <div class="auth-logo">
-      <a class="logo" href="<?= BASE ?>/">پزشکت<span>+</span></a>
+      <a class="logo" href="<?= BASE ?>/" aria-label="پزشکت، صفحه اصلی"><img src="<?= BASE ?>/images/لوگوی شرکت.png" alt="لوگوی پزشکت"></a>
     </div>
     <h2>خوش اومدی!</h2>
     <p class="subtitle">با شماره موبایل یا ایمیل وارد شو</p>

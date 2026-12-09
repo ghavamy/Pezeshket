@@ -1,11 +1,21 @@
 <?php
 // db.php
 
-// 1. Settings for local XAMPP
-$host = 'localhost';
-$db   = 'pezeshket_db';
-$user = 'root';
-$pass = ''; // XAMPP default has no password
+// Check if we are on localhost (XAMPP) or the live server
+if ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1') {
+    // Local XAMPP Settings
+    $host = 'localhost';
+    $db   = 'pezeshket_db';
+    $user = 'root';
+    $pass = '';
+} else {
+    // Live Server Settings (DirectAdmin)
+    $host = 'localhost'; // This stays as localhost on the server
+    $db   = 'jahsnsab_pezeshket'; // Your full database name
+    $user = 'jahsnsab_pezeshket'; // Your full database user
+    $pass = 'Pezeshket@2026!'; // The password you typed in
+}
+
 $charset = 'utf8mb4'; // Crucial for Persian text
 
 // 2. Build the connection string (DSN)
